@@ -12,16 +12,13 @@ function readRepoFile(relativePath) {
   return fs.readFileSync(path.join(repoRoot, relativePath), "utf8");
 }
 
-test("landing page uses the redesigned squad-journey structure", () => {
+test("landing page opens working tools and exposes each exercise filter", () => {
   const html = readRepoFile("frontend/index.html");
 
   const requiredSections = [
     'id="landing-hero"',
-    'id="home-proof"',
     'id="home-feature-story"',
     'id="home-journey"',
-    'id="home-tools"',
-    'id="home-pricing"',
     'id="home-cta"'
   ];
 
@@ -29,8 +26,14 @@ test("landing page uses the redesigned squad-journey structure", () => {
     assert.match(html, new RegExp(marker));
   });
 
-  assert.match(html, /href="\.\/pages\/pricing\.html"[^>]*>Start Free Plan</);
-  assert.match(html, /href="#home-feature-story"[^>]*>Explore The Flow</);
+  assert.ok(html.includes('href="./pages/exercises.html"'));
+  assert.ok(html.includes('href="./pages/calculator.html"'));
+  const library = readRepoFile("frontend/pages/exercises.html");
+  for (const group of ["chest", "back", "legs", "shoulders", "arms"]) {
+    assert.ok(html.includes(`href="./pages/exercises.html?muscle=${group}"`));
+    assert.ok(library.includes(`data-filter="${group}"`));
+  }
+  assert.doesNotMatch(html, /data-counter-to/);
 });
 
 test("landing page loads landing-only CSS and homepage behavior scripts", () => {

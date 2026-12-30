@@ -17,13 +17,14 @@
           <h1 class="page-title" style="font-size:clamp(2.3rem,5vw,4.4rem); margin:.8rem 0;">Workout <span class="primary-text">Calculator</span></h1>
           <p class="lead">Log each working set, follow your progression, and watch volume, average reps, and estimated one-rep max update live.</p>
 
+          <p id="guest-info" class="primary-text" hidden>Guest mode · Sets clear when you leave or refresh this page.</p>
           <div class="grid-2" style="align-items:start; margin-top:1.2rem;">
             <div class="glass-card card">
               <h2 class="page-title" style="font-size:1.5rem; margin-top:0;">Add Exercises</h2>
               <form id="calculator-form" class="form-row" style="align-items:end;">
                 <div>
                   <label class="mini-label" for="weight">Weight (kg)</label>
-                  <input id="weight" type="number" min="0" placeholder="225" required />
+                  <input id="weight" type="number" min="0.01" step="0.01" placeholder="225" required />
                 </div>
                 <div>
                   <label class="mini-label" for="reps">Reps</label>
@@ -110,7 +111,7 @@
 
     <script src="../js/site-runtime.js?v=20260418e" defer></script>
     <script src="../js/site.js?v=20260418e" defer></script>
-    <script src="../js/calculator.js?v=20260422b" defer></script>
+    <script src="../js/calculator.js?v=20261230" defer></script>
   </body>
 </html>
 

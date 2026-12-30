@@ -463,11 +463,8 @@
       return;
     }
 
-    if (!workoutSession.active) {
-      workoutSession.active = true;
-      workoutSession.startedAt = new Date().toISOString();
-    }
-
+    // Queue lifts until Start Workout opens the timer. Adding a lift must not
+    // change that button into Reset and discard the user's selection.
     workoutSession.items.push({
       id: createSessionItemId(),
       name: selectedExercise.name,
@@ -587,8 +584,13 @@
       return;
     }
 
-    equipmentFilterRow.innerHTML = equipmentOptions.map(function (option) {
-      const isActive = selectedEquipment === option.value;
+    const choices = equipmentOptions.filter(function (option) {
+      return option.value === 'all' || availableEquipment.some(function (item) {
+        return String(item.equipment).toLowerCase() === option.value;
+      });
+    });
+    equipmentFilterRow.innerHTML = choices.map(function (option) {
+      const isActive = (selectedEquipment || 'all') === option.value;
       return (
         '<button class="pill' + (isActive ? ' active' : '') + '" type="button" data-equipment-filter="' + escapeHtml(option.value) + '" aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
           escapeHtml(option.label) +
@@ -598,7 +600,12 @@
   }
 
   function renderSubMuscleFilters() {
-    const options = subMuscleOptionsByMuscle[selectedMuscle] || [];
+    const options = (subMuscleOptionsByMuscle[selectedMuscle] || []).filter(function (region) {
+      return exercises.some(function (exercise) {
+        return String(exercise.category).toLowerCase() === selectedMuscle
+          && String(exercise.subMuscle).toLowerCase() === region.toLowerCase();
+      });
+    });
     const shouldShowSubMuscles = selectedMuscle !== 'all' && options.length > 0;
 
     subMuscleFilterSection.hidden = !shouldShowSubMuscles;
@@ -633,7 +640,7 @@
   }
 
   function normalizeExercise(item) {
-    const normalizedCategory = item && item.muscle_group ? item.muscle_group : 'general';
+    const normalizedCategory = (item && (item.muscle_group || item.category)) || 'general';
     const normalizedMuscle = item && item.muscle
       ? item.muscle
       : toDisplayMuscle(normalizedCategory);
@@ -647,7 +654,7 @@
         : inferSubMuscle(normalizedCategory, item && item.name),
       equipment: item && item.equipment ? item.equipment : 'Other',
       difficulty: item && item.difficulty ? item.difficulty : 'Beginner',
-      reps: item && item.recommended_reps ? item.recommended_reps : '8-12',
+      reps: (item && (item.recommended_reps || item.reps)) || '8-12',
       description: item && item.description ? item.description : 'Exercise details will be available soon.'
     };
   }
@@ -1071,6 +1078,17 @@
       .replace(/'/g, '&#39;');
   }
 
+  // Only accept groups that the library actually exposes.
+  const requestedGroup = new URLSearchParams(window.location.search).get('muscle');
+  const initialFilter = Array.from(filterRow.querySelectorAll('button[data-filter]'))
+    .find(button => button.dataset.filter === requestedGroup);
+  if (initialFilter) {
+    selectedMuscle = requestedGroup;
+    filterRow.querySelectorAll('button[data-filter]').forEach(function (button) {
+      button.classList.toggle('active', button === initialFilter);
+      button.setAttribute('aria-pressed', String(button === initialFilter));
+    });
+  }
   loadExercises();
   renderSubMuscleFilters();
   renderEquipmentFilters();

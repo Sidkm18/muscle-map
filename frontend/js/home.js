@@ -13,18 +13,9 @@
   const hasGsap = Boolean(gsap);
   const hasScrollTrigger = Boolean(gsap && ScrollTrigger);
   const hero = document.querySelector("#landing-hero");
-  const heroBadge = document.querySelector("[data-hero-badge]");
-  const heroBrand = document.querySelector("[data-hero-brand]");
-  const heroTitleLines = Array.from(document.querySelectorAll(".landing-title-line"));
-  const heroCopy = document.querySelector("[data-hero-copy]");
-  const heroActions = document.querySelector("[data-hero-actions]");
-  const heroPoints = Array.from(document.querySelectorAll(".landing-points li"));
-  const heroChips = Array.from(document.querySelectorAll("[data-hero-chip]"));
   const heroDevice = document.querySelector("[data-hero-device]");
   const heroPhoneShell = document.querySelector(".hero-phone-shell");
   const heroGlows = Array.from(document.querySelectorAll(".landing-hero-glow"));
-  const heroMockRows = Array.from(document.querySelectorAll(".mock-list-item"));
-  const heroFooterCards = Array.from(document.querySelectorAll(".mock-hero-footer > div"));
   const homeRevealItems = Array.from(document.querySelectorAll("[data-home-reveal]"));
   const tiltCards = Array.from(document.querySelectorAll(".proof-item, .tool-panel"));
   const storyDayButtons = Array.from(document.querySelectorAll("[data-story-day]"));
@@ -197,14 +188,6 @@
     });
   }
 
-  function formatCounter(value, decimals, suffix) {
-    if (decimals > 0) {
-      return value.toFixed(decimals) + suffix;
-    }
-
-    return Math.round(value).toString() + suffix;
-  }
-
   function setActiveStoryTag(index) {
     storyTagButtons.forEach(function (button, buttonIndex) {
       const isActive = buttonIndex === index;
@@ -337,113 +320,6 @@
 
   }
 
-  function animateCounter(element, target, decimals, suffix) {
-    if (element.getAttribute("data-counter-animated") === "true") {
-      return;
-    }
-
-    element.setAttribute("data-counter-animated", "true");
-
-    if (prefersReducedMotion) {
-      element.textContent = formatCounter(target, decimals, suffix);
-      return;
-    }
-
-    if (hasGsap) {
-      const counterState = {
-        value: 0
-      };
-
-      gsap.to(counterState, {
-        value: target,
-        duration: 1.15,
-        ease: "power2.out",
-        onUpdate: function () {
-          element.textContent = formatCounter(counterState.value, decimals, suffix);
-        },
-        onComplete: function () {
-          element.textContent = formatCounter(target, decimals, suffix);
-        }
-      });
-      return;
-    }
-
-    const duration = 900;
-    const startTime = window.performance.now();
-
-    function frame(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const value = target * eased;
-      element.textContent = formatCounter(value, decimals, suffix);
-
-      if (progress < 1) {
-        window.requestAnimationFrame(frame);
-      }
-    }
-
-    window.requestAnimationFrame(frame);
-  }
-
-  function initCounters() {
-    const counters = Array.from(document.querySelectorAll("[data-counter-to]"));
-
-    if (!counters.length) {
-      return;
-    }
-
-    if (hasScrollTrigger && !prefersReducedMotion) {
-      counters.forEach(function (element) {
-        const target = Number(element.getAttribute("data-counter-to") || "0");
-        const decimals = Number(element.getAttribute("data-counter-decimals") || "0");
-        const suffix = element.getAttribute("data-counter-suffix") || "";
-
-        ScrollTrigger.create({
-          trigger: element,
-          start: "top 84%",
-          once: true,
-          onEnter: function () {
-            animateCounter(element, target, decimals, suffix);
-          }
-        });
-      });
-      return;
-    }
-
-    if (!("IntersectionObserver" in window)) {
-      counters.forEach(function (element) {
-        const target = Number(element.getAttribute("data-counter-to") || "0");
-        const decimals = Number(element.getAttribute("data-counter-decimals") || "0");
-        const suffix = element.getAttribute("data-counter-suffix") || "";
-        animateCounter(element, target, decimals, suffix);
-      });
-      return;
-    }
-
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        const element = entry.target;
-        const target = Number(element.getAttribute("data-counter-to") || "0");
-        const decimals = Number(element.getAttribute("data-counter-decimals") || "0");
-        const suffix = element.getAttribute("data-counter-suffix") || "";
-
-        animateCounter(element, target, decimals, suffix);
-        observer.unobserve(element);
-      });
-    }, {
-      rootMargin: "0px 0px -12% 0px",
-      threshold: 0.2
-    });
-
-    counters.forEach(function (element) {
-      observer.observe(element);
-    });
-  }
-
   function initJourney() {
     if (!journeyScroller || !journeySteps.length || !journeyStates.length) {
       return;
@@ -494,90 +370,13 @@
       return;
     }
 
-    const introTimeline = gsap.timeline({
-      defaults: {
-        duration: 0.82,
-        ease: "power3.out"
-      }
-    });
-
-    if (heroDevice) {
-      gsap.set(heroDevice, {
-        transformPerspective: 1200,
-        transformOrigin: "center center"
-      });
-    }
-
-    introTimeline
-      .from([heroBadge, heroBrand], {
-        y: 22,
-        autoAlpha: 0,
-        stagger: 0.08
-      })
-      .from(heroTitleLines, {
-        y: 68,
-        autoAlpha: 0,
-        stagger: 0.1
-      }, "-=0.45")
-      .from(heroCopy, {
-        y: 24,
-        autoAlpha: 0
-      }, "-=0.46")
-      .from(heroActions, {
-        y: 22,
-        autoAlpha: 0
-      }, "-=0.48")
-      .from(heroPoints, {
-        y: 18,
-        autoAlpha: 0,
-        stagger: 0.06
-      }, "-=0.5")
-      .from(heroDevice, {
-        y: 32,
-        scale: 0.94,
-        rotation: -5,
-        autoAlpha: 0,
-        duration: 1
-      }, 0.16)
-      .from(heroChips, {
-        y: 18,
-        x: function (index) {
-          return index === 1 ? 20 : -18;
-        },
-        autoAlpha: 0,
-        stagger: 0.1,
-        duration: 0.72
-      }, 0.48)
-      .from(heroMockRows, {
-        x: 22,
-        autoAlpha: 0,
-        stagger: 0.08,
-        duration: 0.54
-      }, 0.66)
-      .from(heroFooterCards, {
-        y: 18,
-        autoAlpha: 0,
-        stagger: 0.08,
-        duration: 0.48
-      }, 0.88);
+    gsap.from(heroDevice, { y: 14, duration: 0.48, ease: "power3.out" });
   }
 
   function initAmbientHeroMotion() {
     if (!hasGsap || prefersReducedMotion) {
       return;
     }
-
-    heroChips.forEach(function (chip, index) {
-      gsap.to(chip, {
-        x: index === 1 ? -10 : 8,
-        y: index === 2 ? 12 : -10,
-        rotation: index === 1 ? -1.5 : 1.25,
-        duration: 4.4 + (index * 0.65),
-        ease: "sine.inOut",
-        repeat: -1,
-        yoyo: true
-      });
-    });
 
     heroGlows.forEach(function (glow, index) {
       gsap.to(glow, {
@@ -782,6 +581,5 @@
 
   initStoryPanel();
   initJourney();
-  initCounters();
   initGsapEnhancements();
 })();
