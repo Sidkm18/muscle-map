@@ -472,22 +472,16 @@
     renderList();
   }
 
-  function requireSession() {
-    if (typeof app.getSession !== 'function') {
-      return Promise.resolve(true);
+  let guest = true;
+  let nextGuestId = 1;
+
+  // Guest calculations stay in this tab and never call the saved-set API.
+  function changeSets(method, body) {
+    if (!guest) return app.requestJson('calculator', { method, body });
+    if (method === 'POST') {
+      return Promise.resolve({ set: { ...body, id: nextGuestId++, timestamp: Date.now() } });
     }
-
-    return app.getSession().then(function (session) {
-      if (!session || !session.authenticated) {
-        window.location.href = './login.html';
-        return false;
-      }
-
-      return true;
-    }).catch(function () {
-      window.location.href = './login.html';
-      return false;
-    });
+    return Promise.resolve();
   }
 
   function loadSets() {
@@ -495,7 +489,7 @@
       return;
     }
 
-    app.requestJson('calculator')
+    return app.requestJson('calculator')
       .then(function (payload) {
         const apiSets = payload && Array.isArray(payload.sets) ? payload.sets : [];
         setItems(apiSets);
@@ -520,19 +514,12 @@
       return;
     }
 
-    if (typeof app.requestJson !== 'function') {
-      return;
-    }
-
     const submitButton = form.querySelector('button[type="submit"]');
     if (typeof app.setButtonBusy === 'function') {
       app.setButtonBusy(submitButton, true, 'Adding...');
     }
 
-    app.requestJson('calculator', {
-      method: 'POST',
-      body: payload
-    }).then(function (response) {
+    changeSets('POST', payload).then(function (response) {
       if (response && response.set) {
         items.push(normalizeSet(response.set));
         renderList();
@@ -574,17 +561,12 @@
 
   list.addEventListener('click', function (event) {
     const btn = event.target.closest('[data-remove]');
-    if (!btn || typeof app.requestJson !== 'function') {
+    if (!btn) {
       return;
     }
 
     const id = Number(btn.getAttribute('data-remove'));
-    app.requestJson('calculator', {
-      method: 'DELETE',
-      body: {
-        id: id
-      }
-    }).then(function () {
+    changeSets('DELETE', { id: id }).then(function () {
       items = items.filter(function (item) {
         return item.id !== id;
       });
@@ -597,16 +579,11 @@
   });
 
   clearAllBtn.addEventListener('click', function () {
-    if (typeof app.requestJson !== 'function' || !items.length) {
+    if (!items.length) {
       return;
     }
 
-    app.requestJson('calculator', {
-      method: 'DELETE',
-      body: {
-        clear_all: 1
-      }
-    }).then(function () {
+    changeSets('DELETE', { clear_all: 1 }).then(function () {
       items = [];
       renderList();
     }).catch(function (error) {
@@ -618,9 +595,14 @@
 
   updateRestTimerUI();
   renderList();
-  requireSession().then(function (allowed) {
-    if (allowed) {
-      loadSets();
-    }
+  const submit = form.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  const session = typeof app.getSession === 'function' ? app.getSession() : Promise.resolve(null);
+  session.catch(() => null).then(function (current) {
+    guest = !current?.authenticated || typeof app.requestJson !== 'function';
+    if (!guest) return loadSets();
+    document.getElementById('guest-info').hidden = false;
+  }).finally(function () {
+    submit.disabled = false;
   });
 })();

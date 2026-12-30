@@ -3,13 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MuscleMap | Gym Buddy For Routines, Lifts, And Streaks</title>
-    <meta
-      name="description"
-      content="MuscleMap is an all-in-one gym buddy app for planning routines, browsing exercises, logging lifts, tracking daily activity, and choosing the right membership plan."
-    />
+    <title>MuscleMap | Exercise library and workout planner</title>
+    <meta name="description" content="Browse exercises by muscle and equipment, build a workout and calculate training volume. Try the interactive demo without signing in." />
+    <meta name="theme-color" content="#0a0b07" />
     <link rel="stylesheet" href="./css/styles.css?v=20260416a" />
-    <link rel="stylesheet" href="./css/home.css?v=20260422a" />
+    <link rel="stylesheet" href="./css/home.css?v=20261230" />
   </head>
   <body class="landing-page">
     <div class="page-shell">
@@ -22,40 +20,31 @@
           <div class="landing-hero-glow landing-hero-glow-two" aria-hidden="true"></div>
           <div class="container landing-hero-inner">
             <div class="landing-copy">
-              <span class="badge landing-eyebrow" data-hero-badge>All-In-One Gym Buddy</span>
-              <p class="landing-brand" data-hero-brand>MuscleMap</p>
+              <span class="badge landing-eyebrow" data-hero-badge>Workout planner</span>
               <h1 class="landing-title" data-hero-title>
-                <span class="landing-title-line">Train Better.</span>
-                <span class="landing-title-line">Track Clearly.</span>
+                <span class="landing-title-line">Pick a muscle.</span>
+                <span class="landing-title-line">Plan your sets.</span>
               </h1>
               <p class="landing-lead" data-hero-copy>
-                Build the week, browse the exercise library, log the session, track activity, and move into paid plans only when your training wants more.
+                Find exercises for the equipment you have. Add them to a workout, set your reps and start the timer.
               </p>
               <div class="landing-cta-row" data-hero-actions>
-                <a class="button button-primary" href="./pages/pricing.html">Start Free Plan</a>
-                <a class="button button-outline" href="#home-feature-story">Explore The Flow</a>
+                <a class="button button-primary" href="./pages/exercises.html">Build a workout →</a>
+                <a class="button button-outline" href="./pages/calculator.html">Lift calculator</a>
               </div>
-              <ul class="landing-points" data-hero-points>
-                <li>Weekly routines that stay easy to scan</li>
-                <li>Workout and activity tracking in one rhythm</li>
-                <li>Pricing that scales with your training season</li>
-              </ul>
+              <nav class="muscle-picker" aria-label="Browse exercises by muscle">
+                <span class="mini-label">Jump to a muscle group</span>
+                <div>
+                  <a href="./pages/exercises.html?muscle=chest">Chest</a>
+                  <a href="./pages/exercises.html?muscle=back">Back</a>
+                  <a href="./pages/exercises.html?muscle=legs">Legs</a>
+                  <a href="./pages/exercises.html?muscle=shoulders">Shoulders</a>
+                  <a href="./pages/exercises.html?muscle=arms">Arms</a>
+                </div>
+              </nav>
             </div>
 
             <div class="landing-visual">
-              <div class="landing-chip landing-chip-top" data-hero-chip>
-                <span class="landing-chip-label">Crew energy</span>
-                <strong>12 day streak</strong>
-              </div>
-              <div class="landing-chip landing-chip-right" data-hero-chip>
-                <span class="landing-chip-label">Tonight</span>
-                <strong>Push session ready</strong>
-              </div>
-              <div class="landing-chip landing-chip-bottom" data-hero-chip>
-                <span class="landing-chip-label">Weekly goal</span>
-                <strong>82% on track</strong>
-              </div>
-
               <div class="hero-device" data-hero-device>
                 <div class="phone-shell hero-phone-shell">
                   <div class="phone-frame">
@@ -69,18 +58,16 @@
                       <section class="mock-hero-screen">
                         <div class="mock-hero-topline">
                           <div>
-                            <span class="mini-label">Tonight's block</span>
+                            <span class="mini-label">Sample workout</span>
                             <h2>Upper Push</h2>
                           </div>
                           <div class="mock-hero-ring">
-                            <span>82%</span>
+                            <span>10 sets</span>
                           </div>
                         </div>
 
                         <div class="mock-chip-row">
-                          <span class="mock-chip active">Chest</span>
-                          <span class="mock-chip">Shoulders</span>
-                          <span class="mock-chip">Triceps</span>
+                          <a class="mock-chip active" href="./pages/exercises.html?muscle=chest">Chest exercises ↗</a>
                         </div>
 
                         <div class="mock-list">
@@ -109,12 +96,12 @@
 
                         <div class="mock-hero-footer">
                           <div>
-                            <span class="mini-label">Daily activity</span>
-                            <strong>7,920 steps</strong>
+                            <span class="mini-label">Exercises</span>
+                            <strong>3</strong>
                           </div>
                           <div>
-                            <span class="mini-label">Active time</span>
-                            <strong>54 mins</strong>
+                            <span class="mini-label">Total reps</span>
+                            <strong>98</strong>
                           </div>
                         </div>
                       </section>
@@ -126,65 +113,12 @@
           </div>
         </section>
 
-        <section id="home-proof" class="home-proof section">
-          <div class="container">
-            <div class="home-proof-header home-reveal" data-home-reveal>
-              <div>
-                <span class="badge">Live Momentum</span>
-                <h2 class="section-title">Built for people who want the <span class="primary-text">next workout</span> to feel easier to start.</h2>
-              </div>
-              <p class="muted">
-                The product story stays practical: show the plan, log the work, keep the streak moving, and surface just enough signal to stay consistent.
-              </p>
-            </div>
-
-            <div class="proof-grid">
-              <article class="proof-item home-reveal" data-home-reveal>
-                <span class="mini-label">Routine plans launched</span>
-                <strong class="proof-number" data-counter-to="82" data-counter-suffix="k+">82k+</strong>
-                <p>Weekly templates spun up fast enough to survive real schedules.</p>
-              </article>
-              <article class="proof-item home-reveal" data-home-reveal>
-                <span class="mini-label">Lifts logged</span>
-                <strong class="proof-number" data-counter-to="1.8" data-counter-decimals="1" data-counter-suffix="m+">1.8m+</strong>
-                <p>From first sessions to repeat blocks that keep building over time.</p>
-              </article>
-              <article class="proof-item home-reveal" data-home-reveal>
-                <span class="mini-label">Weekly goals kept</span>
-                <strong class="proof-number" data-counter-to="91" data-counter-suffix="%">91%</strong>
-                <p>Daily activity, streaks, and progress cues staying in the same loop.</p>
-              </article>
-              <article class="proof-item home-reveal" data-home-reveal>
-                <span class="mini-label">Community vibe</span>
-                <strong class="proof-number" data-counter-to="4.9" data-counter-decimals="1" data-counter-suffix="/5">4.9/5</strong>
-                <p>Playful enough to keep showing up, focused enough to still feel serious.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
         <section id="home-feature-story" class="home-feature-story section">
           <div class="container story-layout">
             <div class="story-copy home-reveal" data-home-reveal>
-              <span class="badge">Before The Session</span>
-              <h2 class="section-title">Know the plan before the bar ever leaves the rack.</h2>
-              <p class="lead">
-                MuscleMap keeps weekly structure, exercise browsing, and profile context close enough that you can walk in with a clear next move instead of rebuilding the session on the gym floor.
-              </p>
-              <div class="story-list">
-                <article>
-                  <span class="story-list-kicker">Weekly rhythm</span>
-                  <p>Stack push, pull, legs, cardio, or mobility days into a routine that still reads clean on busy weeks.</p>
-                </article>
-                <article>
-                  <span class="story-list-kicker">Exercise library</span>
-                  <p>Surface movements by muscle group, level, and effort so swaps happen fast when equipment changes.</p>
-                </article>
-                <article>
-                  <span class="story-list-kicker">Profile fit</span>
-                  <p>Keep goals, frequency, nutrition, and onboarding details close enough to inform the next block.</p>
-                </article>
-              </div>
+              <span class="badge">Sample week</span>
+              <h2 class="section-title">Four days, four different sessions.</h2>
+              <p class="lead">Select a day to see its main exercise, rep target and an alternative if the equipment is busy.</p>
               <a class="button button-outline" href="./pages/exercises.html">Browse Exercises</a>
             </div>
 
@@ -192,7 +126,7 @@
               <div class="story-panel story-panel-large">
                 <div class="story-panel-head">
                   <span class="mini-label">This week</span>
-                  <strong>Build around the sessions that matter</strong>
+                  <strong>Choose a day</strong>
                 </div>
                 <div class="story-week-grid">
                   <button class="story-day-card active" type="button" data-story-day="mon" aria-pressed="true">
@@ -251,8 +185,8 @@
           <div class="container">
             <div class="journey-head home-reveal" data-home-reveal>
               <div>
-                <span class="badge">During + After</span>
-                <h2 class="section-title">Move through the workout in one uninterrupted loop.</h2>
+                <span class="badge">Workout preview</span>
+                <h2 class="section-title">From first set to last rep.</h2>
               </div>
             </div>
 
@@ -262,25 +196,25 @@
                   <button class="journey-step is-active" type="button" data-journey-step="0" aria-controls="journey-state-plan" aria-pressed="true">
                     <span class="journey-step-index">01</span>
                     <div class="journey-step-body">
-                      <span class="mini-label">Discover a session</span>
-                      <h3>Open today&apos;s block with enough signal to start fast.</h3>
-                      <p>Walk in with your priority lifts, target sets, and a clean sense of what matters for the session.</p>
+                      <span class="mini-label">Plan</span>
+                      <h3>Choose your exercises.</h3>
+                      <p>Filter by muscle group, then narrow the list by equipment.</p>
                     </div>
                   </button>
                   <button class="journey-step" type="button" data-journey-step="1" aria-controls="journey-state-log" aria-pressed="false">
                     <span class="journey-step-index">02</span>
                     <div class="journey-step-body">
                       <span class="mini-label">Log the work</span>
-                      <h3>Track sets, reps, and quick calculator checks without leaving the lift.</h3>
-                      <p>Keep the session moving while still capturing volume, effort, and the numbers you care about later.</p>
+                      <h3>Set a target for each lift.</h3>
+                      <p>Adjust the sets and reps, then use the timer to track your session.</p>
                     </div>
                   </button>
                   <button class="journey-step" type="button" data-journey-step="2" aria-controls="journey-state-review" aria-pressed="false">
                     <span class="journey-step-index">03</span>
                     <div class="journey-step-body">
-                      <span class="mini-label">Review the signal</span>
-                      <h3>Save the lift, update the streak, and see whether the week is still on track.</h3>
-                      <p>Progress, activity, and daily momentum stay close enough to keep the next workout easy to commit to.</p>
+                      <span class="mini-label">Review</span>
+                      <h3>See how much you lifted.</h3>
+                      <p>Enter the weight and reps in the calculator to see total volume and estimated one-rep max.</p>
                     </div>
                   </button>
                 </div>
@@ -397,112 +331,15 @@
           </div>
         </section>
 
-        <section id="home-tools" class="home-tools section">
-          <div class="container">
-            <div class="tools-head home-reveal" data-home-reveal>
-              <div>
-                <span class="badge">Extra Utility</span>
-                <h2 class="section-title">When the gym day spills into the rest of life, the tools still stay useful.</h2>
-              </div>
-            </div>
-
-            <div class="tools-grid">
-              <article class="tool-panel home-reveal" data-home-reveal>
-                <div class="tool-panel-head">
-                  <span class="mini-label">Calculator</span>
-                  <strong>Lift math without friction</strong>
-                </div>
-                <div class="tool-metric-list">
-                  <div><span>1RM</span><strong>112 kg</strong></div>
-                  <div><span>Volume</span><strong>5,460</strong></div>
-                  <div><span>Calories</span><strong>428 kcal</strong></div>
-                </div>
-                <p>Estimate max strength, track workload, and sanity-check the session without leaving the workflow.</p>
-                <a class="button button-outline" href="./pages/calculator.html">Open Calculator</a>
-              </article>
-
-              <article class="tool-panel home-reveal" data-home-reveal>
-                <div class="tool-panel-head">
-                  <span class="mini-label">Daily tracking</span>
-                  <strong>Keep movement visible between lifts</strong>
-                </div>
-                <div class="activity-stack">
-                  <div class="activity-row">
-                    <span>Steps</span>
-                    <strong>9,480 / 10,000</strong>
-                  </div>
-                  <div class="activity-row">
-                    <span>Active mins</span>
-                    <strong>72 / 90</strong>
-                  </div>
-                  <div class="activity-row">
-                    <span>Calories</span>
-                    <strong>418 / 500</strong>
-                  </div>
-                </div>
-                <p>Track the quieter activity signals that still matter when training consistency is the goal.</p>
-                <a class="button button-outline" href="./pages/profile.html">See Activity</a>
-              </article>
-
-              <article class="tool-panel home-reveal" data-home-reveal>
-                <div class="tool-panel-head">
-                  <span class="mini-label">Profile fit</span>
-                  <strong>Shape the app around your actual week</strong>
-                </div>
-                <ul class="tool-checklist">
-                  <li>Training frequency and experience level</li>
-                  <li>Goals, nutrition, and workout preferences</li>
-                  <li>Profile details that keep recommendations grounded</li>
-                </ul>
-                <p>Onboarding and profile setup give the product enough context to feel like a real gym buddy instead of a blank tracker.</p>
-                <a class="button button-outline" href="./pages/onboarding.html">Start Onboarding</a>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="home-pricing" class="home-pricing section">
-          <div class="container pricing-layout">
-            <div class="pricing-copy home-reveal" data-home-reveal>
-              <span class="badge">Ready To Level Up?</span>
-              <h2 class="section-title">Start with the plan that matches your training season.</h2>
-              <div class="pricing-actions">
-                <a class="button button-primary" href="./pages/pricing.html">Start Free Plan</a>
-                <a class="button button-outline" href="./pages/pricing.html">Compare All Plans</a>
-              </div>
-            </div>
-
-            <div class="pricing-rail">
-              <a class="pricing-tier home-reveal" data-home-reveal href="./pages/pricing.html" aria-label="Open Basic plan details">
-                <span class="mini-label">Basic</span>
-                <strong>₹100 / month</strong>
-                <p>Exercise browsing, workout logging, and a clean place to keep moving.</p>
-              </a>
-              <a class="pricing-tier pricing-tier-featured home-reveal" data-home-reveal href="./pages/pricing.html" aria-label="Open Pro plan details">
-                <span class="mini-label">Pro</span>
-                <strong>₹250 / month</strong>
-                <p>Unlock deeper progress analytics and a stronger rhythm for repeat training blocks.</p>
-              </a>
-              <a class="pricing-tier home-reveal" data-home-reveal href="./pages/pricing.html" aria-label="Open Elite plan details">
-                <span class="mini-label">Elite</span>
-                <strong>₹500 / month</strong>
-                <p>For serious seasons that want personalized plans, premium tooling, and priority help.</p>
-              </a>
-            </div>
-          </div>
-        </section>
-
         <section id="home-cta" class="home-cta section">
           <div class="container">
             <div class="home-cta-shell home-reveal" data-home-reveal>
-              <span class="badge">Next Session</span>
-              <h2 class="section-title">Keep the next workout moving before motivation has to do all the work.</h2>
-              <p class="lead">
-                MuscleMap is built for people who want their gym buddy app to feel fast, clear, and energetic enough to come back to tomorrow.
-              </p>
+              <span class="badge">Interactive demo</span>
+              <h2 class="section-title">What are you training today?</h2>
+              <p class="lead">Try the library and calculator without signing in. Account features require the PHP and MySQL backend.</p>
               <div class="landing-cta-row">
-                <a class="button button-primary" href="./pages/pricing.html">Start Free Plan</a>
-                <a class="button button-outline" href="./pages/register.html">Create Account</a>
+                <a class="button button-primary" href="./pages/exercises.html">Browse exercises</a>
+                <a class="button button-outline" href="https://github.com/Sidkm18/muscle-map">View source ↗</a>
               </div>
             </div>
           </div>
@@ -515,7 +352,7 @@
     <script src="./js/site.js?v=20260418e" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-    <script src="./js/home.js?v=20260422a" defer></script>
+    <script src="./js/home.js?v=20261230" defer></script>
   </body>
 </html>
 
