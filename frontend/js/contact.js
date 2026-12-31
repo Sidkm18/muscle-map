@@ -1,4 +1,5 @@
 (function () {
+  if (window.MuscleMap?.preview) return;
   const form = document.getElementById('contact-form');
   const app = window.MuscleMap || {};
 

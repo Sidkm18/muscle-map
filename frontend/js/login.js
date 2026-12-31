@@ -1,4 +1,5 @@
 (function () {
+  if (window.MuscleMap?.preview) return;
   const form = document.getElementById('login-form');
   const passInput = document.getElementById('login-password');
   const toggle = document.getElementById('toggle-password');

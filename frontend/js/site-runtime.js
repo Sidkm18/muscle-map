@@ -1,4 +1,10 @@
 (function () {
+  // The public Vercel build has no account or payment service.
+  const preview = !window.MUSCLEMAP_API_BASE && !document.body.dataset.apiBase && (
+    location.hostname.endsWith('.vercel.app') || window.MUSCLEMAP_PREVIEW === true ||
+    (['localhost', '127.0.0.1'].includes(location.hostname) && !getPathname().includes('/frontend/') && window.MUSCLEMAP_PREVIEW !== false)
+  );
+
   function getPathname() {
     return (window.location && window.location.pathname ? window.location.pathname : '').toLowerCase();
   }
@@ -16,6 +22,7 @@
 
     return {
       home: base + 'index.html',
+      menu: base + 'pages/menu.html',
       exercises: base + 'pages/exercises.html',
       catalogue: base + 'pages/catalogue.html',
       connect: base + 'pages/connect.html',
@@ -181,6 +188,7 @@
   }
 
   function refreshSession() {
+    if (preview) return Promise.resolve(clearSession());
     if (sessionState.loadingPromise) {
       return sessionState.loadingPromise;
     }
@@ -245,6 +253,7 @@
   }
 
   function requestJson(path, options) {
+    if (preview) return Promise.reject(new Error("Server actions are unavailable in the demo."));
     const requestOptions = Object.assign(
       {
         credentials: 'include'
@@ -449,6 +458,7 @@
   }
 
   window.MuscleMap = {
+    preview,
     links: buildLinks(),
     apiBase: getApiBase(),
     apiUrl: apiUrl,

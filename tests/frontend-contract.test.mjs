@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -61,4 +62,36 @@ test("login flow includes integrated remember-me support", () => {
 
   assert.match(loginPage, /remember/i);
   assert.match(loginScript, /remember_me/);
+});
+
+test("each visitor page has a distinct title and shares the MuscleMap icon", () => {
+  const pages = fs.readdirSync(path.join(repoRoot, "frontend/pages")).filter(file => file.endsWith(".html"));
+  const titles = new Set();
+  for (const file of ["index.html", ...pages.map(file => "pages/" + file)]) {
+    const html = readRepoFile("frontend/" + file);
+    const title = html.match(/<title>(MuscleMap · [^<]+)<\/title>/)?.[1];
+    assert.ok(title && !titles.has(title), file);
+    titles.add(title);
+    assert.match(html, /rel="icon"[^>]*assets\/mark\.svg"/, file);
+  }
+});
+
+test("the static demo needs no API and honors explicit backend configuration", async () => {
+  const script = readRepoFile("frontend/js/site-runtime.js");
+  const calls = [];
+  function runtime(hostname, pathname, apiBase) {
+    const location = { hostname, pathname };
+    const window = { location, MUSCLEMAP_API_BASE: apiBase };
+    const document = { body: { dataset: {} } };
+    vm.runInNewContext(script, { window, location, document, fetch: url => calls.push(url) });
+    return window.MuscleMap;
+  }
+  const demo = runtime("muscle-map-beta.vercel.app", "/pages/profile.html");
+  assert.equal(demo.preview, true);
+  assert.equal((await demo.refreshSession()).authenticated, false);
+  await assert.rejects(demo.requestJson("subscribe", { method: "POST" }), /unavailable/);
+  assert.deepEqual(calls, []);
+  assert.equal(runtime("localhost", "/").preview, true);
+  assert.equal(runtime("localhost", "/frontend/").preview, false);
+  assert.equal(runtime("localhost", "/", "/api").preview, false);
 });

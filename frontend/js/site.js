@@ -256,56 +256,30 @@
 
   function buildNavMarkup(session) {
     const isLoggedIn = Boolean(session && session.authenticated);
-    const accountLink = isLoggedIn ? links.profile : links.login;
-    const accountLabel = isLoggedIn ? 'Profile' : 'Login';
-
+    const accountLink = isLoggedIn || app.preview ? links.profile : links.login;
+    const accountLabel = app.preview ? 'Demo profile' : isLoggedIn ? 'Profile' : 'Sign in';
+    const main = [['exercises', 'Exercises'], ['catalogue', 'Plans'], ['calculator', 'Calculator'], ['connect', 'Community'], ['about', 'About']];
+    const extra = [['menu', 'All pages'], ['pricing', 'Pricing'], ['contact', 'Help'], ['privacy', 'Privacy'], ['terms', 'Terms']];
+    const link = ([key, label]) => `<a class="nav-link" data-nav="${key}" href="${links[key]}">${label}</a>`;
+    const account = `<a class="button button-primary" href="${accountLink}">${accountLabel}</a>`;
     return `
       <div class="site-nav-wrap">
         <nav class="site-nav" aria-label="Primary">
           <div class="site-nav-row">
             <a class="brand" href="${links.home}">MuscleMap</a>
             <div class="nav-links desktop-only">
-              <a class="nav-link" data-nav="home" href="${links.home}">Home</a>
-              <a class="nav-link" data-nav="exercises" href="${links.exercises}">Exercises</a>
-              <a class="nav-link" data-nav="connect" href="${links.connect}">Connect</a>
-              <a class="nav-link" data-nav="calculator" href="${links.calculator}">Calculator</a>
+              ${main.map(link).join('')}
               <div class="nav-menu-dropdown" id="nav-more-menu">
-                <button class="nav-link nav-menu-trigger" data-nav="more" type="button" aria-expanded="false">More</button>
-                <div class="nav-menu-panel" id="nav-more-panel">
-                  <a class="nav-link nav-menu-item" data-nav="pricing" href="${links.pricing}">Pricing</a>
-                  <a class="nav-link nav-menu-item" data-nav="catalogue" href="${links.catalogue}">Catalogue</a>
-                  <a class="nav-link nav-menu-item" data-nav="about" href="${links.about}">About</a>
-                  <a class="nav-link nav-menu-item" data-nav="contact" href="${links.contact}">Contact</a>
-                  <a class="nav-link nav-menu-item" data-nav="register" href="${links.register}">Register</a>
-                  <a class="nav-link nav-menu-item" data-nav="profile" href="${links.profile}">Profile</a>
-                  <a class="nav-link nav-menu-item" data-nav="onboarding" href="${links.onboarding}">Onboarding</a>
-                  <a class="nav-link nav-menu-item" data-nav="privacy" href="${links.privacy}">Privacy</a>
-                  <a class="nav-link nav-menu-item" data-nav="terms" href="${links.terms}">Terms</a>
-                </div>
+                <button class="nav-link nav-menu-trigger" data-nav="more" type="button" aria-expanded="false" aria-controls="nav-more-panel">More</button>
+                <div class="nav-menu-panel" id="nav-more-panel">${extra.map(link).join('')}</div>
               </div>
-              <a class="button button-primary" href="${accountLink}">${accountLabel}</a>
+              ${account}
             </div>
-            <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Toggle menu">☰</button>
+            <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">☰</button>
           </div>
-          <div class="mobile-menu" id="mobile-menu">
-            <a class="nav-link" data-nav="home" href="${links.home}">Home</a>
-            <a class="nav-link" data-nav="exercises" href="${links.exercises}">Exercises</a>
-            <a class="nav-link" data-nav="connect" href="${links.connect}">Connect</a>
-            <a class="nav-link" data-nav="calculator" href="${links.calculator}">Calculator</a>
-            <a class="nav-link" data-nav="pricing" href="${links.pricing}">Pricing</a>
-            <a class="nav-link" data-nav="catalogue" href="${links.catalogue}">Catalogue</a>
-            <a class="nav-link" data-nav="about" href="${links.about}">About</a>
-            <a class="nav-link" data-nav="contact" href="${links.contact}">Contact</a>
-            <a class="nav-link" data-nav="register" href="${links.register}">Register</a>
-            <a class="nav-link" data-nav="profile" href="${links.profile}">Profile</a>
-            <a class="nav-link" data-nav="onboarding" href="${links.onboarding}">Onboarding</a>
-            <a class="nav-link" data-nav="privacy" href="${links.privacy}">Privacy</a>
-            <a class="nav-link" data-nav="terms" href="${links.terms}">Terms</a>
-            <a class="button button-primary" href="${accountLink}">${accountLabel}</a>
-          </div>
+          <div class="mobile-menu" id="mobile-menu">${main.concat(extra).map(link).join('')}${account}</div>
         </nav>
-      </div>
-    `;
+      </div>`;
   }
 
   function buildFooterMarkup() {
@@ -315,12 +289,12 @@
         <div class="container">
           <div class="brand">MuscleMap</div>
           <div class="footer-links">
-            <a href="${links.about}">About Us</a>
-            <a href="${links.contact}">Contact Us</a>
+            <a href="${links.about}">About</a>
+            <a href="${links.contact}">Help</a>
             <a href="${links.privacy}">Privacy</a>
             <a href="${links.terms}">Terms</a>
           </div>
-          <div>© ${year} MuscleMap Inc. All rights reserved.</div>
+          <div>© ${year} MuscleMap · <a href="https://github.com/Sidkm18/muscle-map">Source code ↗</a></div>
         </div>
       </footer>
     `;
@@ -333,9 +307,10 @@
 
     document.querySelectorAll('[data-nav="' + activeKey + '"]').forEach(function (item) {
       item.classList.add('active');
+      item.setAttribute('aria-current', 'page');
     });
 
-    if (['pricing', 'catalogue', 'about', 'contact', 'register', 'profile', 'onboarding', 'privacy', 'terms'].includes(activeKey)) {
+    if (['pricing', 'menu', 'contact', 'register', 'profile', 'onboarding', 'privacy', 'terms'].includes(activeKey)) {
       const moreTrigger = document.querySelector('[data-nav="more"]');
       if (moreTrigger) {
         moreTrigger.classList.add('active');
@@ -347,36 +322,19 @@
     const moreMenu = document.getElementById('nav-more-menu');
     const morePanel = document.getElementById('nav-more-panel');
     const moreTrigger = moreMenu ? moreMenu.querySelector('.nav-menu-trigger') : null;
-    let closeTimer = null;
-
-    if (!moreMenu || !morePanel || !moreTrigger) {
-      return;
-    }
-
-    function openMenu() {
-      if (closeTimer) {
-        window.clearTimeout(closeTimer);
+    const close = () => {
+      moreMenu.classList.remove('open');
+      moreTrigger.setAttribute('aria-expanded', 'false');
+    };
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && moreMenu.classList.contains('open')) {
+        close();
+        moreTrigger.focus();
       }
-
-      moreMenu.classList.add('open');
-      moreTrigger.setAttribute('aria-expanded', 'true');
-    }
-
-    function closeMenu() {
-      if (closeTimer) {
-        window.clearTimeout(closeTimer);
-      }
-
-      closeTimer = window.setTimeout(function () {
-        moreMenu.classList.remove('open');
-        moreTrigger.setAttribute('aria-expanded', 'false');
-      }, 150);
-    }
-
-    moreMenu.addEventListener('mouseenter', openMenu);
-    moreMenu.addEventListener('mouseleave', closeMenu);
-    morePanel.addEventListener('mouseenter', openMenu);
-    morePanel.addEventListener('mouseleave', closeMenu);
+    });
+    moreMenu.addEventListener('focusout', event => {
+      if (!moreMenu.contains(event.relatedTarget)) close();
+    });
 
     moreTrigger.addEventListener('click', function () {
       const willOpen = !moreMenu.classList.contains('open');
@@ -429,7 +387,7 @@
 
     return (
       '<div class="theme-floating-shell" id="theme-floating-shell">' +
-        '<button class="theme-trigger" id="theme-trigger" type="button" aria-expanded="false" aria-controls="theme-panel">' +
+        '<button class="theme-trigger" id="theme-trigger" aria-label="Choose a color theme" type="button" aria-expanded="false" aria-controls="theme-panel">' +
           '<span class="theme-trigger-icon" aria-hidden="true">◐</span>' +
           '<span data-theme-current>Themes</span>' +
         '</button>' +
@@ -508,7 +466,7 @@
   renderSiteChrome(typeof app.getCachedSession === 'function' ? app.getCachedSession() : null);
   initThemePanel();
 
-  if (typeof app.getSession === 'function') {
+  if (!app.preview && typeof app.getSession === 'function') {
     app.getSession().then(function (session) {
       renderSiteChrome(session);
     }).catch(function () {
