@@ -1,4 +1,5 @@
 (function () {
+  if (window.MuscleMap?.preview) return;
   const form = document.getElementById('register-form');
   const passwordInput = document.getElementById('reg-password');
   const toggleBtn = document.getElementById('toggle-register-password');

@@ -1,6 +1,7 @@
 /* Onboarding questionnaire with multi-step validation and local persistence */
 
 (function () {
+  if (window.MuscleMap?.preview) return;
   const app = window.MuscleMap || {};
   const form = document.getElementById('onboardingForm');
   const wizard = document.getElementById('onboardingWizard');

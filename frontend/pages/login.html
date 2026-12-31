@@ -3,10 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login | MuscleMap</title>
-    <link rel="stylesheet" href="../css/styles.css?v=20260416a" />
+    <title>MuscleMap · Account access</title>
+    <meta name="theme-color" content="#111411">
+    <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/training.css">
   </head>
-  <body>
+  <body data-page="login">
     <div class="page-shell">
       <div class="bg-grid"></div>
       <header id="site-nav"></header>
@@ -19,12 +22,6 @@
             <div class="card" style="padding:2rem;">
               <h1 class="page-title" style="font-size:2rem; margin:.2rem 0;">Welcome Back</h1>
               <p class="muted">Sign in to continue tracking your training.</p>
-
-              <div style="border:1px solid rgba(197,255,47,.2); background:rgba(197,255,47,.08); border-radius:10px; padding:.75rem; margin:1rem 0;">
-                <p style="margin:.1rem 0; font-weight:700;">Demo Credentials</p>
-                <p class="muted" style="margin:.2rem 0;">Email: <span class="primary-text">demo@musclemap.com</span></p>
-                <p class="muted" style="margin:.2rem 0;">Password: <span class="primary-text">Demo@123</span></p>
-              </div>
 
               <form id="login-form" class="form-grid">
                 <div>
@@ -54,8 +51,9 @@
       <div id="site-footer"></div>
     </div>
 
-    <script src="../js/site-runtime.js?v=20260418e" defer></script>
-    <script src="../js/site.js?v=20260418e" defer></script>
+    <script src="../js/site-runtime.js" defer></script>
+    <script src="../js/site.js" defer></script>
+    <script src="../js/preview.js" defer></script>
     <script src="../js/login.js" defer></script>
   </body>
 </html>

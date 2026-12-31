@@ -85,6 +85,7 @@
     planRow.querySelectorAll('[data-plan]').forEach(function (btn) {
       const active = btn.getAttribute('data-plan') === state.membership;
       btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
       btn.style.borderColor = active ? 'rgba(197,255,47,.5)' : 'var(--line)';
       btn.style.background = active ? 'rgba(197,255,47,.1)' : 'rgba(255,255,255,.02)';
     });
@@ -92,12 +93,15 @@
     durationRow.querySelectorAll('[data-duration]').forEach(function (btn) {
       const active = Number(btn.getAttribute('data-duration')) === state.duration;
       btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
       btn.style.borderColor = active ? 'rgba(197,255,47,.5)' : 'var(--line)';
       btn.style.background = active ? 'rgba(197,255,47,.1)' : 'rgba(255,255,255,.02)';
     });
   }
 
   function updateSummary() {
+    const result = document.getElementById('preview-quote');
+    if (result) result.textContent = '';
     const quote = getQuote();
 
     membershipEl.textContent = state.membership;
@@ -129,7 +133,16 @@
     updateSummary();
   });
 
+  if (app.preview) {
+    document.querySelector('.lead').textContent = 'Try the pricing calculator with sample plans. The demo does not collect payments.';
+    checkoutButton.textContent = 'Preview quote';
+    checkoutButton.insertAdjacentHTML('afterend', '<p id="preview-quote" role="status"></p>');
+  }
   checkoutButton.addEventListener('click', function () {
+    if (app.preview) {
+      document.getElementById('preview-quote').textContent = pricingConfig.plans[state.membership].label + ' · ' + formatDuration(state.duration) + ' · ' + totalEl.textContent + '. Demo only. No charge.';
+      return;
+    }
     if (typeof app.setButtonBusy === 'function') {
       app.setButtonBusy(checkoutButton, true, 'Processing...');
     } else {
@@ -189,7 +202,7 @@
     });
   });
 
-  if (typeof app.requestJson === 'function') {
+  if (!app.preview && typeof app.requestJson === 'function') {
     app.requestJson('pricing')
       .then(function (payload) {
         if (!payload || typeof payload !== 'object') {

@@ -35,6 +35,18 @@
       duration_weeks: 6,
       frequency_per_week: 6,
       session_minutes: '60-75'
+    },
+    {
+      id: 'dumbbell-pair',
+      title: 'Two dumbbells',
+      level: 'Beginner',
+      description: 'Three short, full-body sessions using just a pair of dumbbells.',
+      access_tier: 'Free',
+      weekly_split: ['Day 1 · Squat, press and row', 'Day 2 · Hinge and carry', 'Day 3 · Repeat day one'],
+      exercise_days: [{ day: 'Day 1', items: ['Goblet squat (3 × 8)', 'Floor press (3 × 8)', 'Dumbbell row (3 × 8)'] }],
+      duration_weeks: 4,
+      frequency_per_week: 3,
+      session_minutes: '25–35'
     }
   ];
 
@@ -45,7 +57,12 @@
   };
 
   let programs = fallbackPrograms.slice();
-  let activeProgram = null;
+  const savedKey = 'mm-plans';
+  let saved = new Set();
+  try {
+    saved = new Set(JSON.parse(localStorage.getItem(savedKey)) || []);
+  } catch {}
+  let lastTrigger;
   let modalShell = null;
   let modalContent = null;
 
@@ -91,7 +108,7 @@
 
   function openModal(program) {
     ensureModal();
-    activeProgram = program;
+    lastTrigger = document.activeElement;
 
     const weeklySplit = Array.isArray(program.weekly_split) ? program.weekly_split : [];
     const exerciseDays = Array.isArray(program.exercise_days) ? program.exercise_days : [];
@@ -131,12 +148,31 @@
         '</section>' +
       '</div>' +
       '<div class="catalogue-modal-actions">' +
-        '<button class="button button-primary" type="button">Start Plan</button>' +
-        '<button class="button button-outline" type="button">Save Plan</button>' +
+        '<a class="button button-primary" href="./exercises.html">Open workout builder ↗</a>' +
+        '<button class="button button-outline" type="button" id="save-plan"></button>' +
       '</div>';
 
+    const save = document.getElementById('save-plan');
+    const key = String(program.id || program.slug || program.title);
+    const sync = () => {
+      save.textContent = saved.has(key) ? 'Remove saved plan' : 'Save in browser';
+      save.setAttribute('aria-pressed',String(saved.has(key)));
+    };
+    sync();
+    save.onclick = () => {
+      const next = new Set(saved);
+      if (next.has(key)) next.delete(key); else next.add(key);
+      try {
+        localStorage.setItem(savedKey, JSON.stringify([...next]));
+        saved = next;
+        sync();
+        render(searchInput.value);
+      } catch { window.showToast('Allow site storage to save a plan.', 'error'); }
+    };
     document.body.classList.add('catalogue-modal-open');
     modalShell.hidden = false;
+    document.querySelector('.page-shell').inert = true;
+    modalShell.querySelector('button').focus();
   }
 
   function closeModal() {
@@ -146,13 +182,15 @@
 
     modalShell.hidden = true;
     document.body.classList.remove('catalogue-modal-open');
-    activeProgram = null;
+    document.querySelector('.page-shell').inert = false;
+    if (lastTrigger?.isConnected) lastTrigger.focus();
+    else searchInput.focus();
   }
 
   function render(query) {
     const normalized = String(query || '').trim().toLowerCase();
     const filtered = programs.filter(function (item) {
-      return String(item.title || '').toLowerCase().includes(normalized);
+      return [item.title, item.level, item.description].join(' ').toLowerCase().includes(normalized);
     });
 
     if (!filtered.length) {
@@ -169,7 +207,7 @@
             '<p class="muted">' + escapeHtml(item.description) + '</p>' +
           '</div>' +
           '<div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:.8rem; gap:1rem;">' +
-            '<strong class="' + (String(item.access_tier).toLowerCase() === 'premium' ? 'primary-text' : '') + '">' + escapeHtml(item.access_tier || 'Free') + '</strong>' +
+            '<strong class="' + (String(item.access_tier).toLowerCase() === 'premium' ? 'primary-text' : '') + '">' + (saved.has(String(item.id || item.slug || item.title)) ? 'Saved ✓' : escapeHtml(item.frequency_per_week || '—') + ' days / week') + '</strong>' +
             '<button class="button button-outline" type="button" data-program-view="' + escapeHtml(item.id || String(index)) + '">View Plan</button>' +
           '</div>' +
         '</article>'
@@ -178,7 +216,7 @@
   }
 
   function loadPrograms() {
-    if (typeof app.requestJson !== 'function') {
+    if (app.preview || typeof app.requestJson !== 'function') {
       render(searchInput.value);
       return;
     }

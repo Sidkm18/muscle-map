@@ -5,6 +5,11 @@
             "dest": "/frontend/index.html"
         },
         {
+            "src": "/connect(/index[.]html|/)?",
+            "status": 307,
+            "headers": { "Location": "/pages/connect.html" }
+        },
+        {
             "src": "/pages/(.*)",
             "dest": "/frontend/pages/$1"
         },

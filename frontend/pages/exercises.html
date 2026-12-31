@@ -3,22 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Exercises | MuscleMap</title>
-    <link rel="stylesheet" href="../css/styles.css?v=20260416a" />
+    <title>MuscleMap · Exercise library</title>
+    <meta name="theme-color" content="#111411">
+    <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/training.css">
   </head>
-  <body>
+  <body data-page="exercises">
     <div class="page-shell">
       <div class="bg-grid"></div>
       <header id="site-nav"></header>
 
       <main>
         <section class="container">
-          <span class="badge">Exercise Library</span>
+          <span class="badge">Build your workout</span>
           <h1 class="page-title" style="font-size:clamp(2.3rem,5vw,4.4rem); margin:.8rem 0;">Exercise <span class="primary-text">Library</span></h1>
-          <p class="lead">Choose a muscle group and region to filter by equipment. Add exercises to build your session.</p>
+          <p class="lead">Search for a movement or choose a muscle group. Add your picks to a workout, then set your reps and start the timer.</p>
 
           <div class="glass-card card" style="margin:1.2rem 0;">
-            <p class="mini-label" style="margin:0 0 .8rem;">Filter by muscle group</p>
+            <input id="exercise-search" type="search" aria-label="Find exercises" placeholder="Search by move or equipment, e.g. dumbbell row">
+            <p class="mini-label">Muscle group</p>
             <div class="filter-row" id="filter-row">
               <button class="pill active" type="button" data-filter="all" aria-pressed="true">All Exercises</button>
               <button class="pill" type="button" data-filter="chest" aria-pressed="false">Chest</button>
@@ -49,11 +53,13 @@
             </div>
           </div>
 
-          <p class="muted" id="exercise-count"></p>
+          <p class="muted" role="status" id="exercise-count"></p>
           <div class="exercise-grid" id="exercise-grid"></div>
+          <button type="button" id="more-exercises" class="button button-outline" hidden>Show more exercises</button>
         </section>
 
-        <aside id="workout-floating-panel" class="glass-card card workout-floating-panel" aria-live="polite" hidden>
+        <aside id="workout-floating-panel" class="glass-card card workout-floating-panel" aria-label="Workout controls" hidden>
+          <button id="minimize-workout" class="pill" type="button">Hide timer ↓</button>
           <div id="workout-floating-timer-block" class="workout-floating-controls" hidden>
             <div class="workout-floating-controls-row">
               <div class="workout-floating-timer-display-wrap">
@@ -82,14 +88,15 @@
           <div id="workout-floating-laps" class="workout-floating-laps" hidden></div>
           <div id="workout-floating-list" class="workout-floating-list"></div>
         </aside>
+        <button type="button" class="button button-primary" id="resume-workout" hidden>Show workout ↑</button>
       </main>
 
       <div id="site-footer"></div>
     </div>
 
-    <script src="../js/site-runtime.js?v=20260418e" defer></script>
-    <script src="../js/site.js?v=20260418e" defer></script>
-    <script src="../js/exercises.js?v=20261230" defer></script>
+    <script src="../js/site-runtime.js" defer></script>
+    <script src="../js/site.js" defer></script>
+    <script src="../js/exercises.js" defer></script>
   </body>
 </html>
 

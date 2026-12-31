@@ -3,53 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About | MuscleMap</title>
-    <link rel="stylesheet" href="../css/styles.css?v=20260416a" />
+    <title>MuscleMap · How MuscleMap works</title>
+    <meta name="theme-color" content="#111411">
+    <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/training.css">
   </head>
-  <body>
+  <body data-page="about">
     <div class="page-shell">
       <div class="bg-grid"></div>
       <header id="site-nav"></header>
 
-      <main>
-        <section class="container">
-          <div style="text-align:center; margin-bottom:2rem;">
-            <span class="badge">Our Story</span>
-            <h1 class="page-title" style="font-size:clamp(2.3rem,5vw,4.4rem); margin:.8rem 0;">About <span class="primary-text">MuscleMap</span></h1>
-            <p class="lead" style="margin:0 auto; max-width:760px;">MuscleMap was created to solve a simple problem: most fitness apps feel busy, slow, and overloaded. We wanted one place that is fast, clear, and useful every day.</p>
+      <main class="container">
+        <section class="mm-split">
+          <div><span class="badge">Behind the project</span>
+            <h1 class="page-title">A workout you can <span class="primary-text">take to the gym.</span></h1>
+            <p class="lead">The bench is busy. There’s a free pair of dumbbells. Can you swap in a different movement without rebuilding your session?</p>
+            <p>That’s the problem we built MuscleMap around. Try filtering by muscle, add a movement, then switch filters. Your workout comes with you.</p>
+            <a class="button button-primary" href="./exercises.html">Try the planner ↗</a>
           </div>
-
-          <div class="grid-2" style="align-items:center; margin-bottom:1.4rem;">
-            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&fm=webp&q=80&w=1200" alt="Gym weights" loading="lazy" decoding="async" width="1200" height="900" style="width:100%; height:auto; border-radius:16px; border:1px solid var(--line);" />
-            <div>
-              <h2 class="page-title" style="font-size:1.8rem; margin:.2rem 0;">The Mission</h2>
-              <p class="muted">Our goal is to help you train consistently. Whether you are learning your first compounds or managing a serious strength block, the product should support your process, not interrupt it.</p>
-              <div class="grid-2">
-                <article class="glass-card card" style="text-align:center;">
-                  <h3 class="page-title" style="font-size:1.2rem; margin:.2rem 0;">Practical</h3>
-                  <p class="muted">Built around common gym workflows.</p>
-                </article>
-                <article class="glass-card card" style="text-align:center;">
-                  <h3 class="page-title" style="font-size:1.2rem; margin:.2rem 0;">Focused</h3>
-                  <p class="muted">No distractions, no clutter.</p>
-                </article>
-              </div>
-            </div>
+          <img class="mm-image" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;q=80&amp;w=1200" alt="Rows of dumbbells at the gym" />
+        </section>
+        <section class="mm-notes"><h2>How it works</h2>
+          <div class="mm-columns">
+            <article><span>01 / Browser</span><h3>Keep your place</h3><p>JavaScript filters the library and saves the current workout in your browser. Reload the page and the exercise list is still there.</p></article>
+            <article><span>02 / Server</span><h3>One set of screens</h3><p>The demo uses a built-in catalogue. In a full installation, the same screens read exercise data from a PHP API backed by MySQL.</p></article>
+            <article><span>03 / Testing</span><h3>Check the handoff</h3><p>Automated tests check the account flow, the database structure and how pages communicate with the API.</p></article>
           </div>
-
-          <div class="glass-card card" style="text-align:center; padding:2rem;">
-            <h2 class="page-title" style="font-size:1.8rem; margin:.2rem 0;">Start Training With Better Tools</h2>
-            <p class="lead" style="margin:0 auto 1rem; max-width:700px;">Create your account, complete onboarding, and set up a workflow that you can actually stick to.</p>
-            <a class="button button-primary" href="./register.html">Create Account</a>
-          </div>
+          <a class="button button-outline" href="https://github.com/Sidkm18/muscle-map">Browse the code on GitHub ↗</a>
         </section>
       </main>
 
       <div id="site-footer"></div>
     </div>
 
-    <script src="../js/site-runtime.js?v=20260418e" defer></script>
-    <script src="../js/site.js?v=20260418e" defer></script>
+    <script src="../js/site-runtime.js" defer></script>
+    <script src="../js/site.js" defer></script>
   </body>
 </html>
 

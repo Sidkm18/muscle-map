@@ -3,28 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calculator | MuscleMap</title>
-    <link rel="stylesheet" href="../css/styles.css?v=20260421f" />
+    <title>MuscleMap · Lift calculator</title>
+    <meta name="theme-color" content="#111411">
+    <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/training.css">
   </head>
-  <body>
+  <body data-page="calculator">
     <div class="page-shell">
       <div class="bg-grid"></div>
       <header id="site-nav"></header>
 
       <main>
         <section class="container">
-          <span class="badge">Workout Calculator</span>
-          <h1 class="page-title" style="font-size:clamp(2.3rem,5vw,4.4rem); margin:.8rem 0;">Workout <span class="primary-text">Calculator</span></h1>
-          <p class="lead">Log each working set, follow your progression, and watch volume, average reps, and estimated one-rep max update live.</p>
+          <span class="badge">Training log</span>
+          <h1 class="page-title" style="font-size:clamp(2.3rem,5vw,4.4rem); margin:.8rem 0;">Lift <span class="primary-text">Calculator</span></h1>
+          <p class="lead">Enter the weight and reps for one lift. Try 20 kg for 8 reps to see how volume adds up across your sets.</p>
 
           <p id="guest-info" class="primary-text" hidden>Guest mode · Sets clear when you leave or refresh this page.</p>
           <div class="grid-2" style="align-items:start; margin-top:1.2rem;">
             <div class="glass-card card">
-              <h2 class="page-title" style="font-size:1.5rem; margin-top:0;">Add Exercises</h2>
+              <h2 class="page-title" style="font-size:1.5rem; margin-top:0;">Log a set</h2>
               <form id="calculator-form" class="form-row" style="align-items:end;">
                 <div>
                   <label class="mini-label" for="weight">Weight (kg)</label>
-                  <input id="weight" type="number" min="0.01" step="0.01" placeholder="225" required />
+                  <input id="weight" type="number" min="0.01" step="0.01" placeholder="20" required />
                 </div>
                 <div>
                   <label class="mini-label" for="reps">Reps</label>
@@ -32,9 +35,9 @@
                 </div>
                 <div>
                   <label class="mini-label" for="bodyweight">Bodyweight (kg)</label>
-                  <input id="bodyweight" type="number" min="0" placeholder="180" />
+                  <input id="bodyweight" type="number" min="0" placeholder="Optional" />
                 </div>
-                <button class="button button-primary" type="submit">Add</button>
+                <button class="button button-primary" type="submit">Add set</button>
               </form>
 
               <section class="calculator-suggestion" aria-live="polite">
@@ -81,7 +84,7 @@
                   <div class="muted">kg</div>
                 </div>
                 <div class="metric-card">
-                  <div class="mini-label">Estimated 1RM</div>
+                  <div class="mini-label">Estimated one-rep max</div>
                   <div class="metric-value" id="metric-1rm">0</div>
                   <div class="muted">kg (Epley)</div>
                   <div id="strength-level" class="strength-level-indicator strength-level-pending">Strength Level: Add bodyweight</div>
@@ -109,9 +112,9 @@
       <div id="site-footer"></div>
     </div>
 
-    <script src="../js/site-runtime.js?v=20260418e" defer></script>
-    <script src="../js/site.js?v=20260418e" defer></script>
-    <script src="../js/calculator.js?v=20261230" defer></script>
+    <script src="../js/site-runtime.js" defer></script>
+    <script src="../js/site.js" defer></script>
+    <script src="../js/calculator.js" defer></script>
   </body>
 </html>
 

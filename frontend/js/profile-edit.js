@@ -1,4 +1,5 @@
 (function () {
+  if (window.MuscleMap?.preview) return;
   const app = window.MuscleMap || {};
   const form = document.getElementById('profile-form');
 

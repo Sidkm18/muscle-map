@@ -286,6 +286,21 @@
     offsetX: 0,
     offsetY: 0
   };
+  const search = document.getElementById('exercise-search');
+  const more = document.getElementById('more-exercises');
+  const batchSize = 12;
+  let limit = batchSize;
+  search.addEventListener('input', () => {
+    limit = batchSize;
+    render();
+  });
+  more.addEventListener('click', () => {
+    const first = limit;
+    limit += batchSize;
+    render();
+    mount.children[first]?.querySelector('button')?.focus({preventScroll:true});
+    mount.children[first]?.scrollIntoView({block:'nearest'});
+  });
   persistWorkoutSession();
   applySavedPanelPosition();
   syncWorkoutTimerTicker();
@@ -296,6 +311,7 @@
       return;
     }
 
+    limit = batchSize;
     selectedMuscle = btn.getAttribute('data-filter') || 'all';
     selectedSubMuscle = null;
     selectedEquipment = null;
@@ -316,6 +332,7 @@
       return;
     }
 
+    limit = batchSize;
     selectedSubMuscle = btn.getAttribute('data-sub-muscle-filter') || null;
     renderSubMuscleFilters();
     renderEquipmentFilters();
@@ -328,10 +345,23 @@
       return;
     }
 
+    limit = batchSize;
     selectedEquipment = btn.getAttribute('data-equipment-filter') || 'all';
     renderEquipmentFilters();
     render();
   });
+
+  const hideTimer = document.getElementById('minimize-workout');
+  const showTimer = document.getElementById('resume-workout');
+
+  function toggleTimer(visible) {
+    workoutSession.showTimer = visible;
+    renderSessionStatus();
+    (visible ? hideTimer : showTimer).focus();
+  }
+
+  hideTimer.addEventListener('click', () => toggleTimer(false));
+  showTimer.addEventListener('click', () => toggleTimer(true));
 
   startWorkoutButton.addEventListener('click', function () {
     if (!workoutSession.active) {
@@ -521,6 +551,7 @@
   });
 
   function render() {
+    const words = search.value.toLowerCase().trim().split(/\s+/);
     const filtered = exercises.filter(function (item) {
       const normalizedMuscle = String(item.category || '').toLowerCase();
       const normalizedSelectedMuscle = String(selectedMuscle || '').toLowerCase();
@@ -540,17 +571,22 @@
         ? true
         : hasAllowedEquipment && normalizedEquipment === normalizedSelectedEquipment;
 
-      return matchesMuscle && matchesSubMuscle && matchesEquipment && (hasAllowedEquipment || selectedEquipment === null || normalizedSelectedEquipment === 'all');
+      const terms = [item.name, item.muscle, item.subMuscle, item.equipment].join(' ').toLowerCase();
+      return words.every(word => terms.includes(word)) && matchesMuscle && matchesSubMuscle && matchesEquipment && (hasAllowedEquipment || selectedEquipment === null || normalizedSelectedEquipment === 'all');
     });
 
-    count.textContent = 'Showing ' + filtered.length + ' exercise' + (filtered.length === 1 ? '' : 's');
-    mount.innerHTML = filtered.map(function (item) {
+    more.hidden = filtered.length <= limit;
+    count.textContent = filtered.length
+      ? 'Showing ' + Math.min(limit, filtered.length) + ' of ' + filtered.length + ' matching exercise' + (filtered.length === 1 ? '' : 's')
+      : 'No matches. Try a shorter search or choose All exercises.';
+    mount.innerHTML = filtered.slice(0, limit).map(function (item) {
       const alreadyAdded = workoutSession.items.some(function (entry) {
         return entry.name === item.name;
       });
 
       return (
         '<article class="glass-card card">' +
+          '<span class="exercise-kit">' + escapeHtml(item.equipment) + '</span>' +
           '<div style="display:flex; gap:.5rem; margin-bottom:.6rem; flex-wrap:wrap;">' +
             '<span class="pill-badge ' + (colorByLevel[item.difficulty] || 'pill-beginner') + '">' + escapeHtml(item.difficulty) + '</span>' +
             '<span class="pill-badge" style="background:rgba(var(--primary-rgb),.12); color:var(--primary); text-transform:capitalize;">' + escapeHtml(item.category) + '</span>' +
@@ -633,7 +669,7 @@
     workoutSessionCount.classList.add('workout-session-count-text');
     workoutSessionCount.textContent = exerciseCount
       ? exerciseCount + ' exercise' + (exerciseCount === 1 ? '' : 's') + ' in current session.'
-      : '';
+      : 'Add your first exercise below.';
     syncWorkoutTimerTicker();
     renderWorkoutTimer();
     renderFloatingPanel();
@@ -750,7 +786,7 @@
       render();
     };
 
-    if (typeof app.requestJson !== 'function') {
+    if (app.preview || typeof app.requestJson !== 'function') {
       applyExercises(fallbackExercises.slice());
       return;
     }
@@ -887,6 +923,7 @@
     const progress = totalItems ? Math.round((configuredItems / totalItems) * 100) : 0;
 
     workoutFloatingPanel.hidden = !workoutSession.showTimer;
+    showTimer.hidden = !workoutSession.active || workoutSession.showTimer;
     workoutFloatingPanel.classList.toggle('is-inactive', !workoutSession.active);
     workoutFloatingTimerBlock.hidden = !workoutSession.showTimer;
     workoutFloatingProgressLabel.textContent = workoutSession.active
